@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Учебный интернет магазин</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="site-header__inner">
+            <div class="nav-logo">Shop SPA</div>
+            <nav>
+                    <ul class="nav-list__header">
+                        <li class="nav-catalog__item"><a href="index.html">Главная</a></li>
+                        <li class="nav-catalog__item"><a href="catalog.html">Каталог</a></li>
+                        <li class="nav-catalog__item"><a href="#about">О нас</a></li>
+                        <li class="nav-catalog__item"><a href="contacts.html">Контакты</a></li>
+                        <li class="nav-catalog__item icon"><i class="fa fa-shopping-cart" aria-hidden="true"></i></li>
+                    </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    
+    <section class="main-info-section">
+        <div class="main-info-section__title">
+            <h3>Большой каталог товаров для вашего комфорта</h3>
+            <a href="#catalog" class="main-button-catalog">Перейти в каталог</a>
+        </div>
+        <img src="images/MainBgCatalog.png" class="main-info-section__image">
+    </section>
+
+    <main class="">
+        <section class="main-catalog-section" id="catalog">
+            <h2>Каталог</h2>
+
+            <input type="search" class="catalog-search"
+            id="search-input"
+            placeholder="Поиск товаров..."
+            aria-label="Поиск товаров"
+            >
+
+            <select name="" class="catalog-search" id="category-filter">
+                <option value="all">Все категории</option>
+                <option value="audio">Аудио</option>
+                <option value="consoles">Приставки и аксессуары</option>
+                <option value="clothes">Обувь</option>
+                <option value="parfum">Парфюмерия</option>
+            </select>
+
+                <select class="catalog-search" id="sort-select">
+                    <option value="default">По умолчанию</option>
+                    <option value="price-asc">Цена: по возрастанию</option>
+                    <option value="price-desc">Цена: по убыванию</option>
+                </select>
+
+
+            <div class="catalog-product-cards" id="product-list">
+
+            </div>
+
+            <p class="catalog-empty" hidden>
+                Товары не найдены
+            </p>
+
+        </section>
+
+        <section class="cards-character__table">
+            
+            <div class="table-wrap">
+                <table>
+                    <caption >Таблица товаров</caption>
+                    <thead>
+                        <tr>
+                            <th>Товар</th>
+                            <th>Категория</th>
+                            <th>Цена</th>
+                            <th>В наличии</th>
+                            <th>Рейтинг</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Мерседес</td>
+                            <td>Автомобили</td>
+                            <td>3 500 000 ₽</td>
+                            <td>Да</td>
+                            <td>4.8</td>
+                        </tr>
+                        <tr>
+                            <td>Наушники</td>
+                            <td>Электроника</td>
+                            <td>8 990 ₽</td>
+                            <td>Да</td>
+                            <td>4.5</td>
+                        </tr>
+                        <tr>
+                            <td>Часы</td>
+                            <td>Аксессуары</td>
+                            <td>12 500 ₽</td>
+                            <td>Нет</td>
+                            <td>4.2</td>
+                        </tr>
+                        <tr>
+                            <td>Рюкзак</td>
+                            <td>Аксессуары</td>
+                            <td>3 200 ₽</td>
+                            <td>Да</td>
+                            <td>4.7</td>
+                        </tr>
+                        <tr>
+                            <td>Кроссовки</td>
+                            <td>Обувь</td>
+                            <td>7 800 ₽</td>
+                            <td>Да</td>
+                            <td>4.6</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div>
+            <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
+                <h2 id="order-dialog-title">Оформление заявки</h2>
+
+                    <form class="order-form" action="#" method="post" novalidate>
+
+                        <p class="form-message" role="status"></p>
+
+                        <input id="selected-product" name="selected-product" type="hidden">
+
+                        <div class="form-field">
+                            <label for="order-name">Имя</label>
+                            <input
+                                id="order-name"
+                                name="name"
+                                type="text"
+                                placeholder="Введите ваше имя"
+                                minlength="2"
+                                autocomplete="given-name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-field">
+                        <label for="order-email">E-mail</label>
+                        <input
+                            id="order-email"
+                            name="email"
+                            type="email"
+                            placeholder="example@mail.ru"
+                            autocomplete="email"
+                            required
+                        >
+                        </div>
+
+                        <div class="form-field">
+                        <label for="order-phone">Телефон</label>
+                        <input
+                            id="order-phone"
+                            name="phone"
+                            type="tel"
+                            inputmode="tel"
+                            placeholder="+7 (900) 000-00-00"
+                            pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$"
+                            required
+                        >
+                        </div>
+
+                        <div class="form-field">
+                        <label for="order-date">Дата связи</label>
+                        <input
+                            id="order-date"
+                            name="date"
+                            type="date"
+                        >
+                        </div>
+
+                        <div class="form-field">
+                        <label for="order-comment">Комментарий</label>
+                        <textarea
+                            id="order-comment"
+                            name="comment"
+                            rows="4"
+                            placeholder="Укажите дополнительную информацию"
+                        ></textarea>
+                        </div>
+
+                        <label for="order-file">Прикрепить файл</label>
+                        <input
+                            id="order-file"
+                            name="file"
+                            type="file"
+                        >
+
+                        <div class="form-field form-field--checkbox">
+                        <label>
+                            <input
+                            id="order-agreement"
+                            name="agreement"
+                            type="checkbox"
+                            required
+                            >
+                            Я согласен на обработку данных
+                        </label>
+                        </div>
+
+                        <div class="form-actions">
+                        <button type="button" class="close-order-dialog">Закрыть</button>
+                        <button type="submit">Отправить заявку</button>
+                        </div>
+                    </form>
+                </dialog>
+        </div>
+
+        <dialog class="product-dialog" id="product-dialog">
+
+            <button type="button"
+                class="product-dialog__close"
+                id="close-product-dialog"
+                >
+                &times;
+            </button>
+
+            <img src="" class="detail-image" alt="">
+
+            <h2 class="detail-name"></h2>
+
+            <div class="product-rating">
+                <span class="detail-stars"></span>
+                <span class="detail-rating"></span>
+            </div>
+
+            <p class="detail-description"></p>
+
+            <p class="detail-stock"></p>
+
+            <h3 class="detail-price"></h3>
+
+            <button
+            type="button"
+            class="button detail-order-button"
+            id="detail-order-button">
+                Заказать
+            </button>
+
+        </dialog>
+
+
+        <section class="about-us" id="about">
+            <div class="about-info-container">
+
+                <div class="about-info-image">
+                    <img src="images/AboutUs.jpg" alt="">
+                </div>
+                
+                <div class="about-info-container__inner">
+                    <h3>О нас</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Odio ullam, expedita blanditiis ipsum cumque rem, accusamus eius assumenda odit, tempore vero. Velit rem blanditiis rerum quisquam vero? Illo, eos fugiat.</p>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla vero eligendi necessitatibus error quibusdam, ipsam expedita numquam ipsa quam illo?</p>
+                </div>
+
+            </div>
+        </section>
+
+            <aside class="aside-info">
+                <h2>Информация для студентов</h2>
+                <p>На следующих практических занятиях этот проект будет расширяться</p>
+            </aside>
+
+
+    </main>
+
+
+    <footer id="contacts">
+        <p>© 2026 Shop SPA</p>
+        <p>+0 (000) 000-00-00</p>
+    </footer>
+
+
+    <script src="js/data.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/filters.js"></script>
+    <script src="js/form.js"></script>
+    <script src="js/productDetails.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
