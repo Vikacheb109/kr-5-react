@@ -131,8 +131,10 @@ function App() {
                 onToggleTheme={handleToggleTheme}
             />
 
+            {/*все маршруты приложения */}
             <Routes>
 
+{/* каждый route связывает опр url с компонентом */}
                 <Route
                     path="/"
                     element={

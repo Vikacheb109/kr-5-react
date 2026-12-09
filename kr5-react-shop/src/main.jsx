@@ -7,7 +7,8 @@ import App from './App.jsx';
 
 createRoot(document.getElementById('root')).render(
     <StrictMode>
-        <BrowserRouter>
+        {/* позволяет перключаться между страницами сайта без полной перезагрузки браузера */}
+        <BrowserRouter> 
             <App />
         </BrowserRouter>
     </StrictMode>
