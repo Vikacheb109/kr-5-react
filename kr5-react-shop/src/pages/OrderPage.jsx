@@ -1,3 +1,4 @@
+//главный компонент формы оофрмления заказа
 import { useState, useEffect } from 'react';
 
 import FormField from '../components/FormField.jsx';
@@ -5,9 +6,9 @@ import FormField from '../components/FormField.jsx';
 import { validateOrderForm } from '../utils/formValidation.js';
 
 
-const STORAGE_KEY = 'shop-spa-order-draft';
+const STORAGE_KEY = 'shop-spa-order-draft'; //черновик сохраняется в хранилище
 
-const initialFormData = {
+const initialFormData = { //исходные значения формы
     name: '',
     email: '',
     phone: '',
@@ -19,23 +20,18 @@ const initialFormData = {
 function OrderPage({ productName = '' }) {
 
     const [formData, setFormData] = useState(initialFormData);
-
     const [isSubmitted, setIsSubmitted] = useState(false);
-
     const [formMessage, setFormMessage] = useState('');
-
     const [draftLoaded, setDraftLoaded] = useState(false);
 
 
     // Проверяем данные формы
     const errors = validateOrderForm(formData);
-
     const isFormValid = Object.keys(errors).length === 0;
 
 
     // Загружаем сохранённый черновик
     useEffect(function() {
-
         const savedDraft = localStorage.getItem(STORAGE_KEY);
 
         if (savedDraft) {
@@ -43,7 +39,6 @@ function OrderPage({ productName = '' }) {
                 const parsedDraft = JSON.parse(savedDraft);
 
                 if (parsedDraft && typeof parsedDraft === 'object') {
-
                     setFormData({
                         ...initialFormData,
                         ...parsedDraft
@@ -55,7 +50,7 @@ function OrderPage({ productName = '' }) {
             }
         }
 
-        setDraftLoaded(true);
+        setDraftLoaded(true); //закончили проверять черновик, можно сохранять изменения
 
     }, []);
 
@@ -106,7 +101,6 @@ function OrderPage({ productName = '' }) {
     function handleSubmit(event) {
 
         event.preventDefault();
-
         setIsSubmitted(true);
 
         if (!isFormValid) {
@@ -119,7 +113,7 @@ function OrderPage({ productName = '' }) {
             product: productName || 'Не выбран'
         });
 
-        setFormMessage('Спасибо! Ваша заявка успешно подготовлена.');
+        setFormMessage('Спасибо! Ваша заявка успешно подготовлена');
 
         setFormData(initialFormData);
         setIsSubmitted(false);
@@ -130,7 +124,6 @@ function OrderPage({ productName = '' }) {
 
     // Очистка формы
     function handleReset() {
-
         setFormData(initialFormData);
 
         setFormMessage('');

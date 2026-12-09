@@ -9,10 +9,15 @@ import { getProducts } from '../api/productsApi.js';
 import { getPreparedProducts } from '../utils/productUtils.js';
 
 
-const ADDED_COUNT_STORAGE_KEY = 'shop-spa-added-count';
+const ADDED_COUNT_STORAGE_KEY = 'shop-spa-added-count'; //счетчик товаров в localStorage
 
 
-function CatalogPage({ onOrder }) {
+function CatalogPage({ 
+    onOrder,
+    favoriteIds,
+    onToggleFavorite
+
+}) {
 
     // Загруженные товары
     const [products, setProducts] = useState([]);
@@ -25,9 +30,7 @@ function CatalogPage({ onOrder }) {
 
     // Поиск, фильтрация и сортировка
     const [searchQuery, setSearchQuery] = useState('');
-
     const [selectedCategory, setSelectedCategory] = useState('all');
-
     const [sortType, setSortType] = useState('default');
 
 
@@ -43,29 +46,27 @@ function CatalogPage({ onOrder }) {
 
 
     // Загрузка товаров через API
-    useEffect(function() {
+    useEffect(function() { //когда компонент появится и измкнится
 
-        const controller = new AbortController();
+        const controller = new AbortController(); //объект для отмены запроса
 
 
+        //функция для загрузки 
         async function loadProducts() {
-
             try {
-
-                setIsLoading(true);
-                setError('');
+                setIsLoading(true); //состояние загрузки
+                setError(''); //убираем старую ошибку
 
                 const loadedProducts = await getProducts({
-                    signal: controller.signal
+                    signal: controller.signal //проверяем отменен ли запрос
                 });
 
                 if (!controller.signal.aborted) {
-                    setProducts(loadedProducts);
+                    setProducts(loadedProducts); //сохраняем товары
                 }
-
             } catch (err) {
 
-                if (err.name === 'AbortError') {
+                if (err.name === 'AbortError') { //если запрос отменен то просто выходим
                     return;
                 }
 
@@ -78,7 +79,7 @@ function CatalogPage({ onOrder }) {
             } finally {
 
                 if (!controller.signal.aborted) {
-                    setIsLoading(false);
+                    setIsLoading(false); //выключаем состояние загрузки
                 }
 
             }
@@ -88,14 +89,14 @@ function CatalogPage({ onOrder }) {
         loadProducts();
 
 
-        return function() {
+        return function() { //функция очистки useEffect
             controller.abort();
         };
 
-    }, [reloadKey]);
+    }, [reloadKey]); //запуск useEffect если изменится reloadKey
 
 
-    // Повторная загрузка при ошибке
+    //повторная загрузка при ошибке (попробовать снова)
     function handleRetry() {
 
         setReloadKey(function(previousKey) {
@@ -105,26 +106,21 @@ function CatalogPage({ onOrder }) {
 
 
     // Поиск, фильтрация и сортировка
-    const visibleProducts = getPreparedProducts(
+    const visibleProducts = getPreparedProducts( //готовый массив подходящих товаров
         products,
         searchQuery,
         selectedCategory,
         sortType
     );
 
-
-    // Добавление товара
+    // Добавление товара и их загрузка
     function handleAddToCart(product) {
-
-        console.log('Товар добавлен: ' + product.name);
 
         setAddedCount(function(previousCount) {
             return previousCount + 1;
         });
     }
-
-
-    // Сохранение счетчика в localStorage
+    //сохранение счетчика в localStorage
     useEffect(function() {
 
         localStorage.setItem(
@@ -134,10 +130,8 @@ function CatalogPage({ onOrder }) {
 
     }, [addedCount]);
 
-
     // Если товары еще загружаются
     if (isLoading) {
-
         return (
             <section
                 className="main-catalog-section"
@@ -221,6 +215,8 @@ function CatalogPage({ onOrder }) {
                 products={visibleProducts}
                 onAddToCart={handleAddToCart}
                 onOrder={onOrder}
+                favoriteIds={favoriteIds}
+                onToggleFavorite={onToggleFavorite}
             />
 
         </section>

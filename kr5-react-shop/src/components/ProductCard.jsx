@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 
-function ProductCard({ product, onAddToCart, onOrder }) {
+function ProductCard({ product, onAddToCart, onOrder,
+    isFavorite, onToggleFavorite
+ }) {
 
     const formattedPrice =
         product.price.toLocaleString('ru-RU') + ' ₽';
@@ -8,9 +10,34 @@ function ProductCard({ product, onAddToCart, onOrder }) {
     return (
         <article className="product-cards">
 
-            <span className="favorite-button" aria-hidden="true">
-                <i className="fa-regular fa-heart"></i>
-            </span>
+
+        <button
+            type="button"
+            className={
+                isFavorite
+                    ? 'favorite-button active'
+                    : 'favorite-button'
+            }
+            aria-label={
+                isFavorite
+                    ? 'Убрать из избранного'
+                    : 'Добавить в избранное'
+            }
+            aria-pressed={isFavorite}
+            onClick={function() {
+                onToggleFavorite(product.id);
+            }}
+        >
+            <i
+                className={
+                    isFavorite
+                        ? 'fa-solid fa-heart'
+                        : 'fa-regular fa-heart'
+                }
+                aria-hidden="true"
+            ></i>
+        </button>
+
 
             <Link
                 to={`/catalog/${product.id}`}

@@ -1,7 +1,12 @@
 import { Link } from 'react-router-dom';
 import CatalogPage from './CatalogPage.jsx';
 
-function HomePage({ onOrder }) {
+function HomePage({ 
+    onOrder,
+    favoriteIds,
+    onToggleFavorite
+
+ }) {
     return (
         <main>
 
@@ -30,8 +35,12 @@ function HomePage({ onOrder }) {
                 />
 
             </section>
-
-            <CatalogPage onOrder={onOrder} />
+            
+            <CatalogPage
+                onOrder={onOrder}
+                favoriteIds={favoriteIds}
+                onToggleFavorite={onToggleFavorite}
+            />
 
             <section className="about-us" id="about">
 

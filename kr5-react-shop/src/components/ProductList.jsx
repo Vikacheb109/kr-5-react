@@ -1,6 +1,15 @@
+
 import ProductCard from './ProductCard.jsx';
 
-function ProductList({ products, onAddToCart, onOrder }) {
+
+function ProductList({
+    products,
+    onAddToCart,
+    onOrder,
+    favoriteIds,
+    onToggleFavorite
+}) {
+
     if (products.length === 0) {
         return (
             <p className="catalog-empty">
@@ -19,6 +28,8 @@ function ProductList({ products, onAddToCart, onOrder }) {
                         product={product}
                         onAddToCart={onAddToCart}
                         onOrder={onOrder}
+                        isFavorite={favoriteIds.includes(product.id)}
+                        onToggleFavorite={onToggleFavorite}
                     />
                 );
             })}
@@ -26,5 +37,6 @@ function ProductList({ products, onAddToCart, onOrder }) {
         </div>
     );
 }
+
 
 export default ProductList;

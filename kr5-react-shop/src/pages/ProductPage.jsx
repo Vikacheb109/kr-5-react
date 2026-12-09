@@ -1,4 +1,4 @@
-
+//компонент страницы одного товара
 import { useState, useEffect } from 'react';
 
 import { Link, useParams } from 'react-router-dom';
@@ -14,20 +14,15 @@ function ProductPage({ onOrder }) {
 
     // Состояния товара и загрузки
     const [product, setProduct] = useState(null);
-
     const [isLoading, setIsLoading] = useState(true);
-
     const [error, setError] = useState('');
-
     const [reloadKey, setReloadKey] = useState(0);
 
 
     // Загрузка одного товара
     useEffect(function() {
-
         const controller = new AbortController();
-
-
+        
         async function loadProduct() {
 
             try {

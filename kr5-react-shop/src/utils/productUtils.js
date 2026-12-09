@@ -1,6 +1,5 @@
 // Поиск товаров по названию
 export function searchProducts(products, query) {
-
     const searchText = query.trim().toLowerCase();
 
     if (searchText === '') {
@@ -15,7 +14,6 @@ export function searchProducts(products, query) {
 
 // Фильтрация товаров по категории
 export function filterProductsByCategory(products, category) {
-
     if (category === 'all') {
         return products;
     }
@@ -28,7 +26,6 @@ export function filterProductsByCategory(products, category) {
 
 // Сортировка товаров
 export function sortProducts(products, sortType) {
-
     const productsCopy = [...products];
 
     if (sortType === 'price-asc') {
@@ -59,9 +56,7 @@ export function getPreparedProducts(products, query, category, sortType) {
     let result = [...products];
 
     result = searchProducts(result, query);
-
     result = filterProductsByCategory(result, category);
-
     result = sortProducts(result, sortType);
 
     return result;

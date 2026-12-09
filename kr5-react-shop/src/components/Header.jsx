@@ -2,7 +2,7 @@ import { NavLink } from 'react-router-dom';
 
 
 //NavLink - ссылка для реакт-приложения
-function Header() {
+function Header({ theme, onToggleTheme }) {
 
     function getLinkClassName({ isActive }) {
 
@@ -66,6 +66,26 @@ function Header() {
                     </ul>
 
                 </nav>
+
+
+                <button
+                    type="button"
+                    className="theme-toggle"
+                    onClick={onToggleTheme}
+                    aria-label={
+                        theme === 'light'
+                            ? 'Включить тёмную тему'
+                            : 'Включить светлую тему'
+                    }
+                    title={
+                        theme === 'light'
+                            ? 'Тёмная тема'
+                            : 'Светлая тема'
+                    }
+                >
+                    {theme === 'light' ? 'dark' : 'light'}
+                </button>
+
 
             </div>
 

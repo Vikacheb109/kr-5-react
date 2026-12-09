@@ -1,3 +1,4 @@
+//управление поиском фильтраицей сортировкой
 function CatalogControls({
     searchQuery,
     selectedCategory,

@@ -1,0 +1,233 @@
+
+
+/* Кнопка переключения темы: работает в обеих темах */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 60px;
+    max-height: 60px;
+    padding: 8px 12px;
+    border: 1px solid #bbbcbd;
+    border-radius: 12px;
+    background: #edf2f9;
+    color: #163278;
+    font: inherit;
+    font-size: 21px;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.theme-toggle:hover {
+    background: #dbe6f6;
+}
+
+.theme-toggle:focus-visible {
+    outline: 3px solid #7298cf;
+    outline-offset: 3px;
+}
+
+/* Общие цвета для тёмного режима */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg-color: #111722;
+    --bg-color-2: #1b2533;
+    --text-color: #e5eaf2;
+    --line-color: #344255;
+    --btn-color: #789acb;
+    --btn-color-hover: #91add7;
+}
+
+:root[data-theme="dark"] body {
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+:root[data-theme="dark"] .app,
+:root[data-theme="dark"] .app-main {
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* Шапка и навигация */
+:root[data-theme="dark"] .site-header {
+    background: #151d2a;
+    border-bottom-color: var(--line-color);
+}
+
+:root[data-theme="dark"] .nav-catalog__item a:hover,
+:root[data-theme="dark"] .nav-catalog__link--active {
+    background: #314660;
+    color: #ecf3ff;
+}
+
+:root[data-theme="dark"] .theme-toggle {
+    background: #26374d;
+    border-color: #536780;
+    color: #d3e2fa;
+}
+
+:root[data-theme="dark"] .theme-toggle:hover {
+    background: #354c67;
+}
+
+/* Первый экран и карточки товаров */
+:root[data-theme="dark"] .main-info-section {
+    background: #1a2534;
+}
+
+:root[data-theme="dark"] .product-cards {
+    background: #202a3a;
+    border-color: #39495e;
+    color: var(--text-color);
+}
+
+:root[data-theme="dark"] .product-cards:hover {
+    box-shadow: 0 12px 30px rgb(0 0 0 / 30%);
+}
+
+:root[data-theme="dark"] .favorite-button {
+    background: #2a3648;
+    border-color: #56667d;
+    color: #c2ccda;
+}
+
+:root[data-theme="dark"] .favorite-button.active {
+    color: #f17b91;
+}
+
+/* Поиск, фильтры, сортировка */
+:root[data-theme="dark"] .catalog-search,
+:root[data-theme="dark"] .form-field__control,
+:root[data-theme="dark"] .order-dialog input,
+:root[data-theme="dark"] .order-dialog textarea {
+    background: #222f41;
+    color: var(--text-color);
+    border-color: #53647b;
+}
+
+:root[data-theme="dark"] .catalog-search::placeholder,
+:root[data-theme="dark"] .form-field__control::placeholder {
+    color: #a6b2c3;
+    opacity: 1;
+}
+
+:root[data-theme="dark"] .catalog-info,
+:root[data-theme="dark"] .catalog-empty,
+:root[data-theme="dark"] .order-page > p,
+:root[data-theme="dark"] footer {
+    color: #b5c1d1;
+}
+
+/* Кнопки и ссылки-кнопки.
+   Явно задаём тёмный текст, потому что --bg-color в тёмной теме тёмный. */
+:root[data-theme="dark"] .main-button-catalog,
+:root[data-theme="dark"] .product-card__button,
+:root[data-theme="dark"] .product-cards .product-card__link,
+:root[data-theme="dark"] .product-cards .product-card__order-button,
+:root[data-theme="dark"] .detail-order-button,
+:root[data-theme="dark"] .button-link,
+:root[data-theme="dark"] .order-form__submit {
+    background: #789acb;
+    color: #101a29;
+    border-color: #789acb;
+}
+
+:root[data-theme="dark"] .main-button-catalog:hover,
+:root[data-theme="dark"] .product-card__button:hover,
+:root[data-theme="dark"] .product-cards .product-card__link:hover,
+:root[data-theme="dark"] .product-cards .product-card__order-button:hover,
+:root[data-theme="dark"] .detail-order-button:hover,
+:root[data-theme="dark"] .button-link:hover,
+:root[data-theme="dark"] .order-form__submit:hover {
+    background: #91add7;
+    color: #101a29;
+}
+
+:root[data-theme="dark"] .order-form__reset {
+    background: #29384c;
+    border-color: #789acb;
+    color: #d7e6fc;
+}
+
+:root[data-theme="dark"] .order-form__reset:hover {
+    background: #344961;
+}
+
+:root[data-theme="dark"] button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Страницы заявки, товара, корзины и 404 */
+:root[data-theme="dark"] .order-page h2,
+:root[data-theme="dark"] .order-selected-product,
+:root[data-theme="dark"] .detail-price {
+    color: #a9c5ee;
+}
+
+:root[data-theme="dark"] .order-page .order-form,
+:root[data-theme="dark"] .order-dialog,
+:root[data-theme="dark"] .product-dialog,
+:root[data-theme="dark"] .product-details,
+:root[data-theme="dark"] .cart-page,
+:root[data-theme="dark"] .not-found-page {
+    background: #202a3a;
+    color: var(--text-color);
+    border-color: #435570;
+}
+
+:root[data-theme="dark"] .order-dialog .order-dialog__close {
+    background: transparent;
+    color: var(--text-color);
+    border: 0;
+}
+
+:root[data-theme="dark"] .order-dialog .order-dialog__close:hover {
+    background: #344961;
+}
+
+:root[data-theme="dark"] .order-page .form-message {
+    background: #263d53;
+    color: #d6e6fa;
+    border-color: #5f83a9;
+}
+
+:root[data-theme="dark"] .form-field__error {
+    color: #ff9da8;
+}
+
+:root[data-theme="dark"] .form-field__control--error {
+    border-color: #ff9da8;
+}
+
+:root[data-theme="dark"] .back-link {
+    color: #b4d0f8;
+}
+
+/* Дополнительные блоки главной */
+:root[data-theme="dark"] .cards-character__table,
+:root[data-theme="dark"] .table-wrap {
+    background: #1b2533;
+    border-color: var(--line-color);
+}
+
+:root[data-theme="dark"] .aside-info {
+    background: #1a2534;
+    border-color: #6485b4;
+}
+
+:root[data-theme="dark"] .about-us,
+:root[data-theme="dark"] footer {
+    border-color: var(--line-color);
+}
+
+/* Видимое выделение при работе с клавиатуры */
+:root[data-theme="dark"] a:focus-visible,
+:root[data-theme="dark"] button:focus-visible,
+:root[data-theme="dark"] input:focus-visible,
+:root[data-theme="dark"] select:focus-visible,
+:root[data-theme="dark"] textarea:focus-visible {
+    outline: 3px solid #a9c5ee;
+    outline-offset: 2px;
+}
